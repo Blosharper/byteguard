@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.6.0](https://github.com/Blosharper/byteguard/compare/vite-plugin-byteguard-v0.5.1...vite-plugin-byteguard-v0.6.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* `byteguard` and `vite-plugin-byteguard` no longer ship a CommonJS build. `require()` of either package needs a Node version that can require ES modules (22.12 or later); use `import` otherwise.
+
+### Features
+
+* ship ESM only and build with tsc on TypeScript 7.1 ([#20](https://github.com/Blosharper/byteguard/issues/20)) ([000d7a1](https://github.com/Blosharper/byteguard/commit/000d7a17e23b6f9b014f5fe1cea9e888d98cd5f6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * byteguard bumped from ^0.5.1 to ^0.6.0
+
 ## [0.5.1](https://github.com/Blosharper/byteguard/compare/vite-plugin-byteguard-v0.5.0...vite-plugin-byteguard-v0.5.1) (2026-10-28)
 
 
