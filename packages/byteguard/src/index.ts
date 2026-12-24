@@ -1,12 +1,12 @@
-export { encode } from './encoder'
-export { generateLoader } from './decoder'
-export { xorEncode } from './algorithms/xor'
-export { aesEncode } from './algorithms/aes'
-export { byteguardInflate, INFLATE_SOURCE } from './runtime/inflate'
+export { encode } from './encoder.ts'
+export { generateLoader } from './decoder.ts'
+export { xorEncode } from './algorithms/xor.ts'
+export { aesEncode } from './algorithms/aes.ts'
+export { byteguardInflate, INFLATE_SOURCE } from './runtime/inflate.ts'
 // Also reachable as `byteguard/runtime`, which is the import app code should
 // use: this entry pulls in node:crypto and node:zlib for the encoder.
-export { loadWorker } from './runtime/worker'
-export type { LoadWorkerOptions, KeyMaterial } from './runtime/worker'
+export { loadWorker } from './runtime/worker.ts'
+export type { LoadWorkerOptions, KeyMaterial } from './runtime/worker.ts'
 export {
   MAGIC,
   VERSION,
@@ -16,7 +16,7 @@ export {
   ALG_AES_GCM,
   DEFAULT_KEY_PROVIDER,
   KEY_PROVIDER_MARKER
-} from './types'
+} from './types.ts'
 export type {
   Algorithm,
   ByteGuardOptions,
@@ -24,6 +24,6 @@ export type {
   KeyFallback,
   Compression,
   InflateMode
-} from './types'
-export type { EncodeOptions } from './encoder'
-export type { LoaderOptions } from './decoder'
+} from './types.ts'
+export type { EncodeOptions } from './encoder.ts'
+export type { LoaderOptions } from './decoder.ts'

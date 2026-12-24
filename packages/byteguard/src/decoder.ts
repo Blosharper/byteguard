@@ -1,12 +1,12 @@
-import { DEFAULT_KEY_PROVIDER, KEY_PROVIDER_MARKER } from './types'
+import { DEFAULT_KEY_PROVIDER, KEY_PROVIDER_MARKER } from './types.ts'
 import type {
   Algorithm,
   Compression,
   InflateMode,
   KeyFallback,
   KeySource
-} from './types'
-import { INFLATE_SOURCE } from './runtime/inflate'
+} from './types.ts'
+import { INFLATE_SOURCE } from './runtime/inflate.ts'
 
 export interface LoaderOptions {
   /** Where the loader gets the key. Default: 'header' */

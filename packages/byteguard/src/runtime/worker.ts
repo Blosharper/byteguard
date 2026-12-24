@@ -7,8 +7,8 @@ import {
   MAGIC,
   VERSION,
   VERSION_FLAGS
-} from '../types'
-import { byteguardInflate } from './inflate'
+} from '../types.ts'
+import { byteguardInflate } from './inflate.ts'
 
 export type KeyMaterial = Uint8Array | ArrayBuffer
 

@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, posix } from 'node:path'
 
 /**
  * Checks against the built package rather than `src`.
  *
  * The loader inlines `byteguardInflate` by taking its source text at runtime,
- * which means the thing that ships is the *bundled* function, not the one the
- * other tests import. A bundler that renamed it, split it, or reached a helper
+ * which means the thing that ships is the *emitted* function, not the one the
+ * other tests import. An emit that renamed it, split it, or reached a helper
  * out of its body would leave every other test green and break the loader in
  * a browser.
  *
@@ -39,12 +39,12 @@ describe.skipIf(!built)('built package', () => {
 
   it('should keep the browser entry free of Node built-ins', async () => {
     // `byteguard/runtime` is what application code imports. A Node built-in
-    // reaching it through a shared chunk would break a browser build.
+    // reaching it through a module it imports would break a browser build.
     const { readFileSync, readdirSync } = await import('node:fs')
     const distDir = join(import.meta.dirname, '..', 'dist')
 
     const seen = new Set<string>()
-    const queue = ['runtime.js']
+    const queue = ['runtime/index.js']
 
     while (queue.length > 0) {
       const file = queue.pop() as string
@@ -56,12 +56,12 @@ describe.skipIf(!built)('built package', () => {
         /from\s*["'](node:)?(crypto|zlib|fs|path|os)["']/
       )
 
-      for (const match of code.matchAll(/from\s*["']\.\/([^"']+)["']/g)) {
-        queue.push(match[1])
+      for (const match of code.matchAll(/from\s*["'](\.{1,2}\/[^"']+)["']/g)) {
+        queue.push(posix.join(posix.dirname(file), match[1]))
       }
     }
 
-    expect(seen.size).toBeGreaterThan(1) // the entry plus its chunk
-    expect(readdirSync(distDir)).toContain('runtime.d.ts')
+    expect(seen.size).toBeGreaterThan(1) // the entry plus the modules it imports
+    expect(readdirSync(join(distDir, 'runtime'))).toContain('index.d.ts')
   })
 })
