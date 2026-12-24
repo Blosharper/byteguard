@@ -34,7 +34,7 @@ npm test
 
 The build comes before the tests on purpose. `vite-plugin-byteguard` generates its
 types against the built core, and `packages/byteguard/test/dist.test.ts` checks the
-built package, because the loader inlines bundled code that `src` tests cannot see.
+built package, because the loader inlines emitted code that `src` tests cannot see.
 That test is skipped when `dist` is absent, so run the build first.
 
 To work on one package, run `npm test` inside `packages/byteguard` or

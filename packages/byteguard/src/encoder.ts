@@ -1,8 +1,8 @@
 import { gzipSync } from 'node:zlib'
-import { MAGIC, VERSION, VERSION_FLAGS, FLAG_GZIP, ALG_XOR, ALG_AES_GCM } from './types'
-import type { Algorithm, Compression, KeyFallback, KeySource } from './types'
-import { xorEncode } from './algorithms/xor'
-import { aesEncode } from './algorithms/aes'
+import { MAGIC, VERSION, VERSION_FLAGS, FLAG_GZIP, ALG_XOR, ALG_AES_GCM } from './types.ts'
+import type { Algorithm, Compression, KeyFallback, KeySource } from './types.ts'
+import { xorEncode } from './algorithms/xor.ts'
+import { aesEncode } from './algorithms/aes.ts'
 
 const EMPTY_KEY = new Uint8Array(0)
 
